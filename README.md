@@ -41,50 +41,13 @@ I build **end-to-end machine learning systems**, from raw data to deployed intel
 ## 💼 Experience
 
 **AI Engineer @ Perfect Solutions Group Inc**  
-- Built Python + SQL pipelines for enterprise datasets (↓ preprocessing time ~30%)  
+- Optimized Python pipelines for enterprise datasets using Polars (↓ preprocessing time ~51%)  
 - Automated training, evaluation, and deployment workflows (CI/CD)  
 - Integrated forecasting + ML into production systems  
 
 **Data Analyst @ Bright Mind Enrichment**  
 - Consolidated multi-source data from 50+ teams into unified pipelines  
 - Improved data quality for analytics and reporting  
-
----
-
-## 🚀 Projects
-
-### 🔹 Spotify Insights Lab  
-Full-stack ML system on 1.2M+ tracks  
-- XGBoost promotion prediction  
-- PostgreSQL optimization (~150× faster queries)  
-- Streamlit dashboard  
-
-👉 https://github.com/akshayatam/spotify-insights-lab  
-
----
-
-### 🔹 Vintage Keyboard RAG (Agentic AI)  
-- Built RAG pipeline over domain-specific knowledge  
-- FAISS + FastAPI + local LLMs  
-- Exploring agent-based retrieval workflows  
-
----
-
-### 🔹 Helmet Detection (YOLOv5)  
-- Trained custom model on 5K images  
-- Evaluated using FiftyOne for debugging + insights  
-
----
-
-## 🛠️ Core Capabilities
-
-What I focus on in practice:
-
-- **Machine Learning Systems**: Training, evaluation, deployment  
-- **Generative AI / RAG**: Retrieval pipelines, embeddings, agent workflows  
-- **Data Engineering**: ETL pipelines, large-scale preprocessing  
-- **MLOps**: CI/CD, reproducibility, model monitoring  
-- **Backend for ML**: FastAPI, model serving  
 
 ---
 
