@@ -8,22 +8,12 @@
 <p align="center">
   <a href="https://akshayatam.dev/">Portfolio</a> •
   <a href="mailto:akshay@akshayatam.dev">Email</a> •
-  <a href="https://linkedin.com/in/akshay-atam">LinkedIn</a>
+  <a href="https://linkedin.com/in/akshayatam">LinkedIn</a>
 </p>
 
 <p align="center">
   <img src="assets/glados.gif" width="400"/>
 </p>
-
-<table align="center">
-  <tr>
-    <td><img src="assets/portal2-turret-left.png" width="40"/></td>
-    <td align="center">
-      <i>Building intelligent systems with curiosity, rigor, and a healthy respect for rogue AI.</i>
-    </td>
-    <td><img src="assets/portal2-turret-right.png" width="40"/></td>
-  </tr>
-</table>
 
 ---
 
@@ -126,17 +116,6 @@ Added ANSI Tsangan layout support for the Ducky One2 Mini, including a new keyma
 
 ---
 
-## 🌐 Connect With Me
-
 <p align="center">
-  <a href="https://linkedin.com/in/akshay-atam">LinkedIn</a> •
-  <a href="https://medium.com/@insanely_a_">Medium</a> •
-  <a href="https://twitter.com/insanely_a_">Twitter</a>
-</p>
-
----
-
-<p align="center">
-  Always remember — <i>she's watching.</i><br/>
   <i>"We do what we must because we can." — GLaDOS</i>
 </p>
