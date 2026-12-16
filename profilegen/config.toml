@@ -1,0 +1,79 @@
+[profile]
+name = "Akshay Atam"
+display_name = "AKSHAY"
+username = "akshayatam"
+role = "AI Engineer"
+specialization = "Machine Learning & Systems Engineering"
+description = "Building reliable machine learning systems, data infrastructure, and intelligent applications."
+
+[links]
+website = "https://akshayatam.dev/"
+linkedin = "https://linkedin.com/in/akshayatam"
+github = "https://github.com/akshayatam"
+email = "akshay@akshayatam.dev"
+
+[about]
+education = "Master's in Machine Learning"
+occupation = "AI Engineer"
+interests = [
+    "Production machine learning",
+    "Reliable AI agents",
+    "Data infrastructure",
+    "Systems engineering",
+    "Open-source software",
+]
+
+[stack]
+languages = [
+    "Python",
+    "Rust",
+    "SQL",
+    "TypeScript",
+]
+
+machine_learning = [
+    "PyTorch",
+    "Hugging Face",
+    "Qdrant",
+    "LangGraph",
+]
+
+data_engineering = [
+    "Polars",
+    "Apache Spark",
+    "PostgreSQL",
+]
+
+infrastructure = [
+    "Docker",
+    "FastAPI",
+    "Linux",
+    "Git",
+    "GCP",
+]
+
+[currently]
+exploring = [
+    "Fault-tolerant execution of AI agents",
+    "Cloud infrastructure and distributed systems",
+    "Rust and local model inference",
+]
+
+[design]
+name = "Aperture Terminal"
+font = "JetBrains Mono"
+card_width = 1280
+card_padding = 32
+card_radius = 12
+grid_cell_size = 12
+grid_gap = 4
+
+[animation]
+enabled = true
+duration_seconds = 14
+respect_reduced_motion = true
+
+[footer]
+quote = "We do what we must because we can."
+attribution = "GLaDOS"
+status = "Everything up-to-date."
