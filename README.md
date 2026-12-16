@@ -22,13 +22,12 @@ Building reliable machine learning systems, data infrastructure, and intelligent
 
 ## `$ whoami`
 
-I'm an AI Engineer working on production machine learning,
-data infrastructure, and reliable AI applications.
+I'm an AI Engineer with a master's degree in Machine Learning.
+My work spans data pipelines, model deployment, retrieval systems,
+and the infrastructure that supports them.
 
-Outside work, I build experimental systems, benchmark engineering
-approaches, and contribute to open-source software.
-
-**Education:** Master's in Machine Learning
+Outside work, I investigate engineering problems through
+reproducible experiments, benchmarks, and open-source contributions.
 
 ## `$ ls ~/projects`
 
