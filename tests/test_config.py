@@ -54,3 +54,35 @@ def test_design_dimensions():
 
     assert config["design"]["card_width"] > 0
     assert config["design"]["card_padding"] > 0
+
+
+def test_projects_are_required():
+    config = load_config()
+    config["projects"] = []
+
+    with pytest.raises(ValueError, match="projects"):
+        validate_config(config)
+
+
+def test_contributions_are_required():
+    config = load_config()
+    config["contributions"] = []
+
+    with pytest.raises(ValueError, match="contributions"):
+        validate_config(config)
+
+
+def test_invalid_project():
+    config = load_config()
+    del config["projects"][0]["name"]
+
+    with pytest.raises(ValueError, match="Invalid field 'name'"):
+        validate_config(config)
+
+
+def test_invalid_pull_request_number():
+    config = load_config()
+    config["contributions"][0]["number"] = -1
+
+    with pytest.raises(ValueError, match="Invalid field 'number'"):
+        validate_config(config)

@@ -15,6 +15,8 @@ REQUIRED_SECTIONS = (
     "design",
     "animation",
     "footer",
+    "projects",
+    "contributions",
 )
 
 
@@ -29,6 +31,34 @@ def load_config(
     validate_config(config)
 
     return config
+
+
+def validate_entries(
+    entries: Any,
+    required_fields: tuple[str, ...],
+    section: str,
+) -> None:
+    """Validate a collection of profile entries."""
+
+    if not isinstance(entries, list) or not entries:
+        raise ValueError(f"Section '{section}' must contain at least one entry")
+
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            raise ValueError(f"Invalid entry in '{section}' at index {index}")
+
+        for field in required_fields:
+            value = entry.get(field)
+
+            if field == "number":
+                valid = type(value) is int and value > 0
+            else:
+                valid = isinstance(value, str) and bool(value.strip())
+
+            if not valid:
+                raise ValueError(
+                    f"Invalid field '{field}' in '{section}' at index {index}"
+                )
 
 
 def validate_config(config: dict[str, Any]) -> None:
@@ -46,3 +76,27 @@ def validate_config(config: dict[str, Any]) -> None:
 
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"Missing or invalid profile field: {field}")
+
+        validate_entries(
+            config["projects"],
+            required_fields=(
+                "name",
+                "repository",
+                "description",
+                "language",
+            ),
+            section="projects",
+        )
+
+        validate_entries(
+            config["contributions"],
+            required_fields=(
+                "name",
+                "repository",
+                "number",
+                "title",
+                "description",
+                "language",
+            ),
+            section="contributions",
+        )

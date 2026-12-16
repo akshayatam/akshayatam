@@ -15,6 +15,13 @@ email = "akshay@akshayatam.dev"
 [about]
 education = "Master's in Machine Learning"
 occupation = "AI Engineer"
+bio = """
+I'm an AI Engineer working on production machine learning,
+data infrastructure, and reliable AI applications.
+
+Outside work, I build experimental systems, benchmark engineering
+approaches, and contribute to open-source software.
+"""
 interests = [
     "Production machine learning",
     "Reliable AI agents",
@@ -77,3 +84,71 @@ respect_reduced_motion = true
 quote = "We do what we must because we can."
 attribution = "GLaDOS"
 status = "Everything up-to-date."
+
+[[projects]]
+name = "Chamberloop"
+repository = "chamberloop"
+description = "Fault-tolerant execution and evaluation for AI incident investigations."
+language = "Python"
+tags = ["AI Agents", "Reliability", "Evaluation"]
+
+[[projects]]
+name = "CodeSearchBench"
+repository = "codesearchbench"
+description = "Comparing lexical, dense, and hybrid retrieval on 10,000 Python functions."
+language = "Python"
+tags = ["Qdrant", "Retrieval", "Benchmarking"]
+
+[[projects]]
+name = "ERPBench"
+repository = "erpbench"
+description = "Benchmarking query optimisation strategies for analytical data pipelines."
+language = "Python"
+tags = ["Polars", "TPC-H", "Performance"]
+
+[[projects]]
+name = "idid"
+repository = "idid"
+description = "A CLI for tracking software installation and removal activity."
+language = "Rust"
+tags = ["CLI", "Linux", "Developer Tools"]
+
+[[contributions]]
+name = "baseRT"
+repository = "basecompute/baseRT"
+number = 60
+title = "feat(cli): add rm model command"
+description = "Implemented safe local model removal with end-to-end tests and documentation."
+language = "Rust"
+
+[[contributions]]
+name = "Seal"
+repository = "JunkFood02/Seal"
+number = 2659
+title = "fix: update youtubedl-android for QuickJS support"
+description = "Updated the Android dependency to restore JavaScript runtime compatibility."
+language = "Kotlin"
+
+[[contributions]]
+name = "LangChain"
+repository = "langchain-ai/langchain"
+number = 36860
+title = "fix(core): prevent symlink path escape in prompt loaders"
+description = "Implemented resolved-path validation and regression tests."
+language = "Python"
+
+[[contributions]]
+name = "QMK Firmware"
+repository = "qmk/qmk_firmware"
+number = 24909
+title = "Add Ducky One2 Mini ANSI Tsangan layout"
+description = "Implemented keyboard layout support and keymap configuration."
+language = "C"
+
+[[contributions]]
+name = "folder-icons"
+repository = "sameerasw/folder-icons"
+number = 57
+title = "Add Notepad++ icon"
+description = "Contributed matching PNG and ICO folder icons."
+language = "Design"
