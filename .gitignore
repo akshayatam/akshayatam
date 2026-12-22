@@ -32,3 +32,6 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/
+
+# Experimental artwork previews
+preview/generated/
