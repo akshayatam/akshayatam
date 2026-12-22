@@ -153,3 +153,12 @@ number = 57
 title = "Add Notepad++ icon"
 description = "Contributed matching PNG and ICO folder icons."
 language = "Design"
+
+[artwork]
+source = "assets/aperture.png"
+columns = 32
+rows = 32
+mode = "alpha"
+cell_size = 12
+cell_gap = 4
+cell_radius = 2
