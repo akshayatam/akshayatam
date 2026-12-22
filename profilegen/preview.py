@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from profilegen.cards.artwork import render_artwork
+from profilegen.cards.header import render_header
 from profilegen.config import load_config
 from profilegen.theme import THEMES
 
@@ -26,6 +27,28 @@ def generate_preview() -> Path:
     cards = []
 
     for theme_name, theme in THEMES.items():
+        header = render_header(
+            config=config,
+            theme=theme,
+            root=ROOT,
+        )
+
+        header_filename = f"header-{theme_name}.svg"
+
+        header.save(PREVIEW_DIR / "generated" / header_filename)
+
+        cards.append(
+            f"""
+            <section class="{theme_name} header">
+                <h2>{theme_name} / identity header</h2>
+                <img
+                    src="generated/{header_filename}"
+                    alt="Profile identity header in {theme_name} mode"
+                >
+            </section>
+            """
+        )
+
         for mode in ("alpha", "luminance", "inverted"):
             svg = render_artwork(
                 source=source,
@@ -103,6 +126,10 @@ def generate_preview() -> Path:
             border: 1px solid #d0d7de;
         }}
 
+        section.header {{
+            grid-column: 1 / -1;
+        }}
+
         img {{
             width: 100%;
             height: auto;
@@ -118,7 +145,7 @@ def generate_preview() -> Path:
 <body>
     <main>
         <h1>Aperture Terminal</h1>
-        <p>Phase 03B / Artwork comparison</p>
+        <p>Phase 03C / Identity header and artwork</p>
         <div class="grid">
             {"".join(cards)}
         </div>
