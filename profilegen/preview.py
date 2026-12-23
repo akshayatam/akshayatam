@@ -4,6 +4,8 @@ from html import escape
 from pathlib import Path
 
 from profilegen.cards.artwork import render_artwork
+from profilegen.cards.contributions import render_contributions
+from profilegen.cards.footer import render_footer
 from profilegen.cards.header import render_header
 from profilegen.cards.projects import render_project
 from profilegen.cards.stack import render_stack
@@ -111,6 +113,78 @@ def generate_preview() -> Path:
             """
         )
 
+        contributions_filename = f"contributions-{theme_name}.svg"
+
+        timeline = render_contributions(
+            config["contributions"],
+            theme,
+        )
+
+        timeline.save(PREVIEW_DIR / "generated" / contributions_filename)
+
+        contribution_links = []
+
+        for contribution in config["contributions"]:
+            url = (
+                f"https://github.com/"
+                f"{contribution['repository']}/pull/"
+                f"{contribution['number']}"
+            )
+
+            label = f"{contribution['name']} #{contribution['number']}"
+
+            contribution_links.append(
+                f"""
+                <a href="{escape(url)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    {escape(label)}
+                </a>
+                """
+            )
+
+        cards.append(
+            f"""
+            <section class="{theme_name} contributions">
+                <h2>$ git log --graph</h2>
+
+                <img
+                    src="generated/{contributions_filename}"
+                    alt="Open-source contribution timeline"
+                >
+
+                <div class="contribution-links">
+                    {"".join(contribution_links)}
+                </div>
+            </section>
+            """
+        )
+
+        footer_filename = f"footer-{theme_name}.svg"
+
+        footer = render_footer(config, theme)
+
+        footer.save(PREVIEW_DIR / "generated" / footer_filename)
+
+        cards.append(
+            f"""
+            <section class="{theme_name} footer">
+                <h2>Terminal footer</h2>
+
+                <img
+                    src="../assets/glados.gif"
+                    alt="GLaDOS animation"
+                    class="glados"
+                >
+
+                <img
+                    src="generated/{footer_filename}"
+                    alt="Profile footer and terminal exit command"
+                >
+            </section>
+            """
+        )
+
         for mode in ("alpha", "luminance", "inverted"):
             svg = render_artwork(
                 source=source,
@@ -205,6 +279,37 @@ def generate_preview() -> Path:
             margin: 0 auto;
         }}
 
+        section.contributions,
+        section.footer {{
+            grid-column: 1 / -1;
+        }}
+
+        section.contributions img,
+        section.footer img {{
+            max-width: 760px;
+            margin: 0 auto;
+        }}
+
+        section.footer img.glados {{
+            width: 280px;
+            margin: 12px auto 24px;
+        }}
+
+        .contribution-links {{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            font-size: 12px;
+        }}
+
+        .contribution-links a {{
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }}
+
         .project-list {{
             display: grid;
             gap: 12px;
@@ -252,7 +357,7 @@ def generate_preview() -> Path:
 <body>
     <main>
         <h1>Aperture Terminal</h1>
-        <p>Phase 03E / Technology stack</p>
+        <p>Phase 03F / Open-source timeline and footer</p>
         <div class="grid">
             {"".join(cards)}
         </div>
