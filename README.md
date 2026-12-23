@@ -35,7 +35,6 @@ reproducible experiments, benchmarks, and open-source contributions.
 | :--- | :--- | :--- |
 | [**Chamberloop**](https://github.com/akshayatam/chamberloop) | Fault-tolerant execution and evaluation for AI incident investigations. | Python |
 | [**CodeSearchBench**](https://github.com/akshayatam/codesearchbench) | Comparing lexical, dense, and hybrid retrieval on 10,000 Python functions. | Python |
-| [**ERPBench**](https://github.com/akshayatam/erpbench) | Benchmarking query optimisation strategies for analytical data pipelines. | Python |
 | [**idid**](https://github.com/akshayatam/idid) | A CLI for tracking software installation and removal activity. | Rust |
 
 ## `$ git log --graph`

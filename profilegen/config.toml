@@ -101,13 +101,6 @@ language = "Python"
 tags = ["Qdrant", "Retrieval", "Benchmarking"]
 
 [[projects]]
-name = "ERPBench"
-repository = "erpbench"
-description = "Benchmarking query optimisation strategies for analytical data pipelines."
-language = "Python"
-tags = ["Polars", "TPC-H", "Performance"]
-
-[[projects]]
 name = "idid"
 repository = "idid"
 description = "A CLI for tracking software installation and removal activity."
