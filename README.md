@@ -41,6 +41,7 @@ reproducible experiments, benchmarks, and open-source contributions.
 
 | Repository | Contribution |
 | :--- | :--- |
+| [**Macro**](https://github.com/macro-inc/macro) | [fix(database): clear multi-select search after selection](https://github.com/macro-inc/macro/pull/15020) |
 | [**baseRT**](https://github.com/basecompute/baseRT) | [feat(cli): add rm model command](https://github.com/basecompute/baseRT/pull/60) |
 | [**Seal**](https://github.com/JunkFood02/Seal) | [fix: update youtubedl-android for QuickJS support](https://github.com/JunkFood02/Seal/pull/2659) |
 | [**LangChain**](https://github.com/langchain-ai/langchain) | [fix(core): prevent symlink path escape in prompt loaders](https://github.com/langchain-ai/langchain/pull/36860) |

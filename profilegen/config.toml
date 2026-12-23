@@ -108,6 +108,14 @@ language = "Rust"
 tags = ["CLI", "Linux", "Developer Tools"]
 
 [[contributions]]
+name = "Macro"
+repository = "macro-inc/macro"
+number = 15020
+title = "fix(database): clear multi-select search after selection"
+description = "Cleared the search input and retained focus after multi-select changes, with regression tests."
+language = "TypeScript"
+
+[[contributions]]
 name = "baseRT"
 repository = "basecompute/baseRT"
 number = 60
