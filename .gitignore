@@ -32,3 +32,10 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/
+
+# Experimental artwork previews
+preview/generated/
+
+# Complete profile previews
+preview/profile-dark.html
+preview/profile-light.html

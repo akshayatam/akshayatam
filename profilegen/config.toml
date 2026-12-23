@@ -101,18 +101,19 @@ language = "Python"
 tags = ["Qdrant", "Retrieval", "Benchmarking"]
 
 [[projects]]
-name = "ERPBench"
-repository = "erpbench"
-description = "Benchmarking query optimisation strategies for analytical data pipelines."
-language = "Python"
-tags = ["Polars", "TPC-H", "Performance"]
-
-[[projects]]
 name = "idid"
 repository = "idid"
 description = "A CLI for tracking software installation and removal activity."
 language = "Rust"
 tags = ["CLI", "Linux", "Developer Tools"]
+
+[[contributions]]
+name = "Macro"
+repository = "macro-inc/macro"
+number = 15020
+title = "fix(database): clear multi-select search after selection"
+description = "Cleared the search input and retained focus after multi-select changes, with regression tests."
+language = "TypeScript"
 
 [[contributions]]
 name = "baseRT"
@@ -153,3 +154,12 @@ number = 57
 title = "Add Notepad++ icon"
 description = "Contributed matching PNG and ICO folder icons."
 language = "Design"
+
+[artwork]
+source = "assets/aperture.png"
+columns = 32
+rows = 32
+mode = "alpha"
+cell_size = 12
+cell_gap = 4
+cell_radius = 2
