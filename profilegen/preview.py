@@ -6,6 +6,7 @@ from pathlib import Path
 from profilegen.cards.artwork import render_artwork
 from profilegen.cards.header import render_header
 from profilegen.cards.projects import render_project
+from profilegen.cards.stack import render_stack
 from profilegen.config import load_config
 from profilegen.theme import THEMES
 
@@ -84,6 +85,28 @@ def generate_preview() -> Path:
                 <div class="project-list">
                     {"".join(project_cards)}
                 </div>
+            </section>
+            """
+        )
+
+        stack_filename = f"stack-{theme_name}.svg"
+
+        stack = render_stack(
+            stack=config["stack"],
+            theme=theme,
+            icon_dir=ROOT / "assets/icons/simple-icons",
+        )
+
+        stack.save(PREVIEW_DIR / "generated" / stack_filename)
+
+        cards.append(
+            f"""
+            <section class="{theme_name} stack">
+                <h2>$ cat stack.toml</h2>
+                <img
+                    src="generated/{stack_filename}"
+                    alt="Technology stack in {theme_name} mode"
+                >
             </section>
             """
         )
@@ -173,6 +196,15 @@ def generate_preview() -> Path:
             grid-column: 1 / -1;
         }}
 
+        section.stack {{
+            grid-column: 1 / -1;
+        }}
+
+        section.stack img {{
+            max-width: 760px;
+            margin: 0 auto;
+        }}
+
         .project-list {{
             display: grid;
             gap: 12px;
@@ -220,7 +252,7 @@ def generate_preview() -> Path:
 <body>
     <main>
         <h1>Aperture Terminal</h1>
-        <p>Phase 03D / Identity header and featured projects</p>
+        <p>Phase 03E / Technology stack</p>
         <div class="grid">
             {"".join(cards)}
         </div>
