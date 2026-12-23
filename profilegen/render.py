@@ -25,13 +25,20 @@ def create_environment() -> Environment:
     )
 
 
-def render_readme(config: dict[str, Any]) -> str:
-    """Render the README template as Markdown."""
+def render_readme(
+    config: dict[str, Any],
+    *,
+    visual: bool = True,
+) -> str:
+    """Render the visual or text-only profile README."""
 
     environment = create_environment()
     template = environment.get_template("README.md.j2")
 
-    return template.render(**config)
+    return template.render(
+        **config,
+        visual=visual,
+    )
 
 
 def write_readme(

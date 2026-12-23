@@ -5,9 +5,13 @@ from profilegen.render import render_readme, write_readme
 
 
 def test_render_profile_name():
-    content = render_readme(load_config())
+    config = load_config()
 
-    assert "# Akshay Atam" in content
+    visual = render_readme(config)
+    text = render_readme(config, visual=False)
+
+    assert 'alt="Akshay Atam' in visual
+    assert "# Akshay Atam" in text
 
 
 def test_render_projects():
@@ -56,7 +60,11 @@ def test_write_readme(tmp_path):
 
     assert result == output
     assert output.exists()
-    assert "# Akshay Atam" in output.read_text(encoding="utf-8")
+
+    content = output.read_text(encoding="utf-8")
+
+    assert "Akshay Atam" in content
+    assert "<picture>" in content
 
 
 def test_generated_file_notice():
