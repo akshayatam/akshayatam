@@ -1,9 +1,11 @@
 """Generate local previews of profile artwork."""
 
+from html import escape
 from pathlib import Path
 
 from profilegen.cards.artwork import render_artwork
 from profilegen.cards.header import render_header
+from profilegen.cards.projects import render_project
 from profilegen.config import load_config
 from profilegen.theme import THEMES
 
@@ -45,6 +47,43 @@ def generate_preview() -> Path:
                     src="generated/{header_filename}"
                     alt="Profile identity header in {theme_name} mode"
                 >
+            </section>
+            """
+        )
+
+        project_cards = []
+
+        for project in config["projects"]:
+            filename = f"project-{theme_name}-{project['repository']}.svg"
+
+            svg = render_project(project, theme)
+
+            svg.save(PREVIEW_DIR / "generated" / filename)
+
+            repository_url = f"{config['links']['github']}/{project['repository']}"
+
+            project_cards.append(
+                f"""
+                <a
+                    href="{escape(repository_url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="generated/{escape(filename)}"
+                        alt="{escape(project["name"])}"
+                    >
+                </a>
+                """
+            )
+
+        cards.append(
+            f"""
+            <section class="{theme_name} projects">
+                <h2>$ ls ~/projects</h2>
+                <div class="project-list">
+                    {"".join(project_cards)}
+                </div>
             </section>
             """
         )
@@ -130,6 +169,42 @@ def generate_preview() -> Path:
             grid-column: 1 / -1;
         }}
 
+        section.projects {{
+            grid-column: 1 / -1;
+        }}
+
+        .project-list {{
+            display: grid;
+            gap: 12px;
+            max-width: 760px;
+            margin: 0 auto;
+        }}
+
+        .project-list a {{
+            display: block;
+            border-radius: 12px;
+            transition: transform 150ms ease;
+        }}
+
+        .project-list a:hover {{
+            transform: translateY(-2px);
+        }}
+
+        .project-list a:focus-visible {{
+            outline: 2px solid #38bdf8;
+            outline-offset: 4px;
+        }}
+
+        @media (prefers-reduced-motion: reduce) {{
+            .project-list a {{
+                transition: none;
+            }}
+
+            .project-list a:hover {{
+                transform: none;
+            }}
+        }}
+
         img {{
             width: 100%;
             height: auto;
@@ -145,7 +220,7 @@ def generate_preview() -> Path:
 <body>
     <main>
         <h1>Aperture Terminal</h1>
-        <p>Phase 03C / Identity header and artwork</p>
+        <p>Phase 03D / Identity header and featured projects</p>
         <div class="grid">
             {"".join(cards)}
         </div>
