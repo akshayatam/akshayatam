@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="172" viewBox="0 0 760 172" role="img"><title>Profile footer</title><desc>We do what we must because we can. — GLaDOS</desc><rect x="1" y="1" width="758" height="170" fill="#161B22" stroke="#30363D" stroke-width="2" rx="12" /><style>
+.footer-cursor {
+    animation: cursor-blink 1.5s step-end 4;
+}
+
+@keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-cursor {
+        animation: none !important;
+        opacity: 1;
+    }
+}
+</style><text x="380" y="48" fill="#F0F6FC" font-size="21" font-family="JetBrains Mono, Consolas, monospace" font-style="italic" text-anchor="middle">“We do what we must because we can.”</text><text x="380" y="78" fill="#8B949E" font-size="16" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle">— GLaDOS</text><line x1="28" y1="102" x2="732" y2="102" stroke="#30363D" stroke-width="1" /><text x="370" y="144" fill="#3FB950" font-size="20" font-family="JetBrains Mono, Consolas, monospace" font-weight="600" text-anchor="middle">$ exit 0</text><rect x="428" y="128" width="9" height="20" fill="#38BDF8" rx="1" class="footer-cursor" /></svg>
